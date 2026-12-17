@@ -109,10 +109,14 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+/* BQT 17/12/2026: trên PC cũng xếp DỌC 1 CỘT như mobile (trước đây 2 cột).
+   Độ rộng bằng khối video hướng dẫn (min(440px,100%)) và canh giữa cho khớp. */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 16px;
+  width: min(440px, 100%);
+  margin: 0 auto;
 }
 
 .feature-card {
@@ -125,6 +129,8 @@ h1 {
   animation: rise 0.7s ease-out;
   position: relative;
   overflow: hidden;
+  /* Canh giữa như mobile (trước đây chỉ canh giữa dưới 960px). */
+  text-align: center;
 }
 
 .feature-card:nth-child(2) {
@@ -152,7 +158,7 @@ h1 {
   height: 4px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
 }
 
 .card-label {
@@ -219,6 +225,7 @@ h2 {
   font-size: 0.92rem;
   line-height: 1.4;
   color: #9ec3f2;
+  text-align: center;
 }
 
 .cta-subtitle strong {
